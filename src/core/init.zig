@@ -48,6 +48,7 @@ pub fn init(allocator: std.mem.Allocator) !void {
         .min_level = .info,
         .enable_colors = true,
         .enable_file_logging = false,
+        .enable_console = true,
         .file_path = null,
         .buffer_size = 4096,
         .async_mode = false,
@@ -116,6 +117,11 @@ pub const LogBuilder = struct {
 
     pub fn setBufferSize(self: *LogBuilder, size: usize) *LogBuilder {
         self.config.buffer_size = size;
+        return self;
+    }
+
+    pub fn enableConsole(self: *LogBuilder, enable: bool) *LogBuilder {
+        self.config.enable_console = enable;
         return self;
     }
 
